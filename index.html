@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Izin Aplikasi</title>
+</head>
+<body>
+  <h1>Simulasi Izin Aplikasi</h1>
+
+  <h2>Kamera</h2>
+  <video id="kamera" autoplay playsinline width="320" height="240" style="border:1px solid black;"></video>
+  <button onclick="aksesKamera()">Aktifkan Kamera</button>
+
+  <h2>Mikrofon</h2>
+  <audio id="mikrofon" controls autoplay></audio>
+  <button onclick="aksesMikrofon()">Aktifkan Mikrofon</button>
+
+  <h2>Lokasi</h2>
+  <p id="lokasi">Lokasi belum diambil</p>
+  <button onclick="aksesLokasi()">Ambil Lokasi</button>
+
+  <script>
+    async function aksesKamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        document.getElementById("kamera").srcObject = stream;
+      } catch (err) {
+        alert("Gagal akses kamera: " + err);
+      }
+    }
+
+    async function aksesMikrofon() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        document.getElementById("mikrofon").srcObject = stream;
+      } catch (err) {
+        alert("Gagal akses mikrofon: " + err);
+      }
+    }
+
+    function aksesLokasi() {
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            document.getElementById("lokasi").innerText =
+              "Latitude: " + pos.coords.latitude + ", Longitude: " + pos.coords.longitude;
+          },
+          (err) => {
+            alert("Gagal akses lokasi: " + err.message);
+          }
+        );
+      } else {
+        alert("Browser tidak mendukung geolocation");
+      }
+    }
+  </script>
+</body>
+</html>
